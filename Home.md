@@ -1,1 +1,1 @@
-Welcome to the CraftBukkit wiki!
+Welcome to the **CraftBukkit** wiki!
