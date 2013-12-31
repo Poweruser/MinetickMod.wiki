@@ -1,1 +1,1 @@
-Welcome to the **CraftBukkit** wiki!
+[Link to the wiki on the first repository](https://github.com/Poweruser/MinetickMod/wiki)
