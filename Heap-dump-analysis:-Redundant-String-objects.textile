@@ -12,3 +12,8 @@ Before:
 
 After:     
 !https://github.com/Poweruser/MinetickMod/wiki/CachedTagNames.png!
+
+
+*The following screen is from a server instance that had been running for almost a day already      
+with about 9.8MB of Mineshaft.dat data:*
+!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames_2.png!
