@@ -1,0 +1,14 @@
+While hunting down the cause for a recent high memory usage on our server, I came across some interesting findings. One of them is an incredible redundancy when storing NBTTags in memory at runtime.
+Both heap dumps below were taken right after server start. The first one without and the second one with this change:       
+"Caching of highly recurrent Strings (NBTTag names and NBTTagString data), while loading NBT files":https://github.com/Poweruser/MinetickMod-1.7.2/commit/eab0b3bd9c0d9e4fdf7644d8fddf56e71aec161b
+
+The reason for this insane amount of identical strings is the creation of a new String object at the end of the method readUTF(DataInput) in java.io.DataInputStream:
+"http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/io/DataInputStream.java#661":http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/io/DataInputStream.java#661
+
+*This is with just 1,2MB of Mineshaft.dat data!:*          
+
+Before:      
+!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames.png!
+
+After:     
+!https://github.com/Poweruser/MinetickMod/wiki/CachedTagNames.png!
