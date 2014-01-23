@@ -1,4 +1,4 @@
-While hunting down the cause for a recent high memory usage on our server, I came across some interesting findings. One of them is an incredible redundancy when storing NBTTags in memory at runtime.
+While hunting down the cause for a recent high memory usage on our server, I came across some interesting findings. One of them is an incredible redundancy of String objects when storing NBTTags in memory at runtime.
 Both heap dumps below were taken right after server start. The first one without and the second one with this change:       
 "Caching of highly recurrent Strings (NBTTag names and NBTTagString data), while loading NBT files":https://github.com/Poweruser/MinetickMod-1.7.2/commit/184c7a2b0e8fb255645b6ecabd8c75aef4dfdc86
 
