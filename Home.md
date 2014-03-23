@@ -9,4 +9,7 @@ Welcome to the MinetickMod wiki!
 Found a bug, or got an error message? Then report it:
 [Contact / Reporting issues](https://github.com/Poweruser/MinetickMod/wiki/Reporting-issues)
 
-I'm currently looking for testers, who preferably test this mod on their own test-servers. What I'm specifically need are test sessions with more than ~10 players, who do their thing in different worlds.
+
+***
+Research related stuff:
+- [Heap-dump-analysis:-Redundant-String-objects](https://github.com/Poweruser/MinetickMod/wiki/Heap-dump-analysis:-Redundant-String-objects)
