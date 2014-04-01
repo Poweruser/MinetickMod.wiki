@@ -60,9 +60,11 @@ Set the maximum life span in minutes of certain entities. The entities that shal
 
 `entitiesWithLimitedLifeTime`      
 Value type: List of Strings (Bukkit entity type names)     
-**Warning, be very careful with this setting**. This list holds all the types of entities that shall be removed when such an entity's life span exceeds the maximum duration, that is set in `maxEntityLifeTime`.     
+This list holds all the types of entities that shall be removed when such an entity's life span    
+exceeds the maximum duration, that is set in `maxEntityLifeTime`.     
 The names that you can set here are the ones defined in the Bukkit API: [EntityType.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/entity/EntityType.java). There are a few restrictions to this. Only sub-types of EntityLiving are checked for their life span.      
-The following list of types are ignored and will not be removed when you set them: PLAYER, ENDER_DRAGON, WITHER
+The following list of types are ignored and will not be removed when you set them: PLAYER, ENDER_DRAGON, WITHER    
+**!! Warning, be very careful with this setting !!** When you use a npc-plugin that controls certain entities and adds new behaviour to them, like Citizens and Denizen, then DO NOT add those entity types to this list.
 
 `customOreRates`     
 Value type: List of Strings (block name and value pairs)     
