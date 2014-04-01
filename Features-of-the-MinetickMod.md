@@ -6,8 +6,13 @@ just notes for now, will be properly written soon ...
 * Limited main thread execution: When the main thread needs longer than 45ms (which is nearly the limit it can reach to yet maintain 20 tps. 1s / 20 ticks = 50ms per tick), then it skips pending ticking of entities and generating of chunks, to try to stay within the 50ms boundary.
 * PreLoginEvents are working on offline-servers as well
 * stretched out autosaving of the worlds. There's a delay of 5 seconds between each save, to lower the lag spike, created by saving multiple worlds at once.
-* the connection information in the player list (when pressing TAB) is activated again. Every 5s one player information is broadcasted
-* reduced lag from zombies with a workaround (its not really a fix. Only in the 1.6.2 and 1.6.4 version. Its not necessary in 1.7.2 and later anymore)
-* built in AntiXRay, which operates by default in "light mode" (e.g. replaces invisible non-stone blocks with stone) to achieve a better packet compression. You can't turn it off
+* the connection information in the player list (when pressing TAB) is activated again. Every 3s one player information is broadcasted
+* reduced lag from zombies with a workaround (reduction of search range and skipping of some searches after a failed one)
+* some optimizations around saving of structure data:
+    * reduced lag from saving large nbt-based structure files like mineshaft.dat
+    * lower memory usage of data about structures
+* built in AntiXRay, which operates by default in "light mode" (e.g. replaces invisible non-stone blocks with stone) to achieve a better packet compression.
+* Generating of new chunks can be turned off in certain worlds
+* customizable spawn rates of ores in the overworld, when using the default generator
 * A custom homebred code profiler, which logs the execution times of various code sections. In the bukkit.yml you'll find some [settings](https://github.com/Poweruser/MinetickMod/wiki/New-settings) for it. The logs will be written to the subdirectory \Profiler within the servers main directory
 * more to come ...
