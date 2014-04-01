@@ -43,10 +43,10 @@ Value type: Integer (lower than 64)
 Sets the number of threads in the thread pool used for creating and compressing chunk data. Negative values stand for auto-select, which will set the pool size to the number of available cores determind by the Java JVM.
 
 `packetsPerTick`     
-Value type: Integer (between 1 and 20)
+Value type: Integer (between 1 and 20)     
 Sets the number of chunk packets which will be created each tick (remember: 20 ticks each second) for each player (as long as the player got chunks left to be sent). Be careful here, setting it too high can easily cause cpu load spikes when players load many chunks at once (e.g. when teleporting). Anything above 2 packets per tick is purely for testing purposes.
 
 `notGeneratingWorlds`      
-Value type: List of Strings (world names)
+Value type: List of Strings (world names)     
 Deactivate generating of new chunks in a specific world, by adding its name to this list.
 
