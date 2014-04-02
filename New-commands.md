@@ -5,7 +5,7 @@ Displays a diagram of the server's tickrate for the last 30 seconds. The diagram
 Everybody can use it
 
 `/worldstats [worldName]`    
-Displays the most important information about all or the specified world. These are: loaded Chunks, active entities, active tileEntities, the players per world, and the average tick time the thread for the world required in the last few seconds for: ticking entities, ticking tileEntities, ticking the entityTracker, ticking of blocks and loading/generating chunks.
+Displays the most important information about all or the specified world. These are: loaded Chunks, active entities, active tileEntities, the players per world, and the average tick time the thread for the world required in the last few seconds for: ticking entities, ticking tileEntities, ticking the entityTracker, ticking of blocks and loading/generating chunks. Only operators can use this command.
 
 
 **Commands for testing purposes and performance tuning:**   
