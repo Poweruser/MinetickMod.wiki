@@ -2,10 +2,11 @@ just notes for now, will be properly written soon ...
 
 * Parallel processing of Entities and TileEnities of different worlds
 * Offloaded packet- creation, orebfuscation and compression to seperate threadpools which work independently of the main thread
+* Offloaded path searches for mobs that are subtypes of EntityCreature
 * Queued, limited and parallel chunk generation in different worlds (Generating in normal worlds is limited to 1 chunk every 2nd tick. In flat land worlds every tick a chunk can be generated)
 * Limited main thread execution: When the main thread needs longer than 45ms (which is nearly the limit it can reach to yet maintain 20 tps. 1s / 20 ticks = 50ms per tick), then it skips pending ticking of entities and generating of chunks, to try to stay within the 50ms boundary.
 * PreLoginEvents are working on offline-servers as well
-* stretched out autosaving of the worlds. There's a delay of 5 seconds between each save, to lower the lag spike, created by saving multiple worlds at once.
+* stretched out autosaving of the worlds. There's a litte delay between each save, to lower the lag spike, created by saving multiple worlds at once. And the server does not go to sleep anymore while waiting for the files to be written to disk
 * the connection information in the player list (when pressing TAB) is activated again. Every 3s one player information is broadcasted
 * reduced lag from zombies with a workaround (reduction of search range and skipping of some searches after a failed one)
 * some optimizations around saving of structure data:
