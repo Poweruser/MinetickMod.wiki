@@ -4,4 +4,5 @@ There are quite some individuals out there, who I want to thank for giving me th
 * The Bukkit Team - for putting alot of effort and discipline into their mod of Mojang's server: CraftBukkit
 * ImpactCP - Owner and head tech admin of Minetick, for providing me access and the resources to test and develope my mod on his server
 * solution - vip player on Minetick, for giving me this awesome idea of completely offloading packet creation from the main thread 
+* Zilacon of the Aplocalyptic Gaming Network - for testing my mod and finding some bugs
 * The team of MineMichi - for testing my mod and finding some bugs
