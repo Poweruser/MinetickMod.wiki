@@ -23,7 +23,7 @@ These are (with their default values):
         low: 16
         high: 64
         max: 88
-      minimumTargetDistanceForOffloadedPathSearches: 8
+      minimumTargetDistanceForOffloadedPathSearches: 0
       entitiesWithOffloadedPathSearches:
       - BAT
       - CHICKEN
