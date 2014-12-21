@@ -6,7 +6,7 @@ Everybody can use it
 
 `/worldstats [worldName]`    
 Displays the most important information about all or the specified world. These are: loaded Chunks, active entities, active tileEntities, the players per world, and the average tick time the thread for the world required in the last few seconds for: ticking entities, ticking tileEntities, ticking the entityTracker, ticking of blocks and loading/generating chunks.                  
-This command requires the permission "minetickmod.commands.worldstats"
+This command requires the permission `minetickmod.commands.worldstats`
 
 
 **Commands for testing purposes and performance tuning:**   
