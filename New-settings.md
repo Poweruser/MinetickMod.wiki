@@ -7,9 +7,13 @@ These are (with their default values):
       profiler-write-interval: 10
       orebfuscatedWorlds: []
       packetCompressionLevel: 7
-      antixrayThreadPoolSize: -1
       packetBuilderThreadPoolSize: -1
       packetsPerTick: 1
+      packetChunkRates:
+        HIGHEST: 5
+        HIGH: 3
+        MODERATE: 2
+        LOW: 1
       notGeneratingWorlds: []
       maxEntityLifeTime: 10
       entitiesWithLimitedLifeTime: []
@@ -23,6 +27,7 @@ These are (with their default values):
         low: 16
         high: 64
         max: 88
+      pathSearchThreadPoolSize: 2
       minimumTargetDistanceForOffloadedPathSearches: 0
       entitiesWithOffloadedPathSearches:
       - BAT
@@ -36,6 +41,9 @@ These are (with their default values):
       - SLIME
       - SQUID
       - ZOMBIE
+      bungeeCordSupport: false
+      keepConnectionsAlive: false
+
 
 
 In Detail:
@@ -60,17 +68,17 @@ Enable antixray for a single world by adding the name of that world to this list
 Value type: Integer (between 1 and 9)    
 Sets the compression rate for the algorithm (java.util.zip.Deflater) used during compression of chunk packets. 1 stands for lowest, but fast compression, 9 stands of highest, but slow compression
 
-`antixrayThreadPoolSize`    
-Value type: Integer (lower than 64)    
-Sets the number of threads in the thread pool used for orebfuscating chunk data. Negative values stand for auto-select, which will set the pool size to the number of available cores determined by the Java JVM.
-
 `packetBuilderThreadPoolSize`    
-Value type: Integer (lower than 64)    
-Sets the number of threads in the thread pool used for creating and compressing chunk data. Negative values stand for auto-select, which will set the pool size to the number of available cores determind by the Java JVM.
+Value type: Integer (1 - 32)    
+Sets the number of threads in the thread pool used for creating and compressing chunk data.
 
 `packetsPerTick`     
 Value type: Integer (between 1 and 20)     
 Sets the number of chunk packets which will be created each tick (remember: 20 ticks each second) for each player (as long as the player got chunks left to be sent). Be careful here, setting it too high can easily cause cpu load spikes when players load many chunks at once (e.g. when teleporting). Anything above 2 packets per tick is purely for testing purposes.
+
+`packetChunkRates`      
+Value type: Node list of key-value pairs (chunk priority: number of chunks per packet)         
+Controls how dense the server is sending the chunk packets to the client. By default the server packs the data of 5 chunks within one MapChunkBulk packet, no matter where the chunks are in relation to the player's position and orientation. When this much data (for example when teleporting) is sent to the client it may block the client's connection for some time, which is perceived as connection lag. To reduce this effect, you can define how many chunks may be put within one packet for certain chunk priorities. The chunk priorities are defined by the field of view of the player, the more visible the chunk, the higher it's priority.
 
 `notGeneratingWorlds`      
 Value type: List of Strings (world names)     
@@ -111,6 +119,10 @@ The rates are decimal numbers which define how many chunks may be generated at m
 Value type: Node list of key-value pairs (range type: distance in blocks)      
 The normal range for entities of the type LivingEntity is the one set with `high`. LivingEntities that are farther away from all players, than that setting, are partially ticked (some ticks are skipped). And LivingEntities beyond the range of `max` are despawned. The range `low` is used instead of `high`, when the server is under heavy load (falling below 20 tps).
 
+`pathSearchThreadPoolSize`     
+Value type: Integer (1 - 32)    
+Sets the number of threads in the thread pool used for asynchronous path searches.
+
 `minimumTargetDistanceForOffloadedPathSearches`         
 Value type: Boolean           
 Path searching entities (defined in `entitiesWithOffloadedPathSearches`) who's target is farther away than the distance that is set here, use offloaded path searches for their navigational goals. The ones that are closer to their target then the set distance, run the path search in the same thread as the entity is ticking in.
@@ -119,3 +131,11 @@ Path searching entities (defined in `entitiesWithOffloadedPathSearches`) who's t
 Value type: List of Strings (Bukkit entity type names)     
 Entities on this list, which are a subtype of LivingEntity, use offloaded path searches, if their target is further away than the defined minimum distance in `minimumTargetDistanceForOffloadedPathSearches`.
 Entities that use offloaded path searches not do always receive a 100% correct and up to date path to their target, as they pass the search off to different threads now and do not wait for the result anymore. They instead receive adjusted paths from previous similar searches.
+
+`bungeeCordSupport`     
+Value type: Boolean   
+TODO: description
+
+`keepConnectionsAlive`
+Value type: Boolean   
+TODO: description
