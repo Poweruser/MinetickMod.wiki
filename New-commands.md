@@ -8,6 +8,10 @@ Everybody can use it
 Displays the most important information about all or the specified world. These are: loaded Chunks, active entities, active tileEntities, the players per world, and the average tick time the thread for the world required in the last few seconds for: ticking entities, ticking tileEntities, ticking the entityTracker, ticking of blocks and loading/generating chunks.                  
 This command requires the permission `minetickmod.commands.worldstats`
 
+`/minetickmod-reload`
+Reloads the settings of the file minetickmod.yml, and applies the new configuration at runtime.    
+The `profiler-*` settings are not yet reloadable, those are just read once at the server start.     
+This command requires the permission `minetickmod.commands.reload`
 
 **Commands for testing purposes and performance tuning:**   
 Note: the changes that the following commands do, are only temporary! The values you set are not automaticly stored within the bukkit.yml settings file. You need to set them there manually, if you want to have them changed permanantly.
@@ -20,10 +24,14 @@ Only operators can use this command.
 Sets the maximum amount of chunk packets which will created each tick for a single player, if the player has pending chunks to load. Allowed values: 1 - 20.   
 Only opterators can use this command.
 
-`/threadpools <antixray|packetbuilder> <#>`       
-Sets the amount of threads, within one of these pools. Allowed values: 1 - 64. There are two thread pools, whichs size you can control: `antixray` (responsible for orebfuscating the chunk data. Each thread orebfuscates only 1 of the lower 4 sections.), `packetbuilder` (responsible for copying and building the chunk data which will be sent to the client then, and compressing it). These two threadpools are somewhat depended on each other: First the packetbuilder thread pool copies over the required data from the chunks, that data is then passed over to the antixray thread pool to orebfuscated it. When done it is passed back the the packetbuilder thread to compress the data.  
+`/threadpools <packetbuilder> <#>`       
+Sets the amount of threads, within one of these pools. Allowed values: 1 - 32. There is currently one thread pools, whichs size you can control with this command `packetbuilder` (responsible for copying and building the chunk data which will be sent to the client then, and compressing it).     
 Only operators can use this command.
 
 `/packetcompression <#>`        
 Sets the level of compression used for compressing chunk packets. Allowed values: 1 - 9.   
+Only operators can use this command.
+
+`/loadedchunks <worldName>`
+Returns a list of loaded chunks (their coordinates) that are neither within the spawn region of the specified world, nor within a player region. Those chunks, that are yet loaded at the point of time of the command execution, are potentially held loaded by some content in the game.     
 Only operators can use this command.
