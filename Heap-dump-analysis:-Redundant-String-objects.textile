@@ -9,12 +9,12 @@ The reason for this insane amount of identical strings is the creation of a new 
 *This is with just 1,2MB of Mineshaft.dat data!:*          
 
 Before:      
-![](https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames.png)
+!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames.PNG!
 
 After:     
-!https://github.com/Poweruser/MinetickMod/wiki/CachedTagNames.png!
+!https://github.com/Poweruser/MinetickMod/wiki/CachedTagNames.PNG!
 
 
 *The following screen is from a server instance that had been running (without the fix) for almost      
 a day already with about 9.8MB of Mineshaft.dat data:*
-!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames_2.png!
+!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames_2.PNG!
