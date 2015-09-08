@@ -9,7 +9,7 @@ The reason for this insane amount of identical strings is the creation of a new 
 *This is with just 1,2MB of Mineshaft.dat data!:*          
 
 Before:      
-!https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames.png!
+![](https://github.com/Poweruser/MinetickMod/wiki/RedundantTagNames.png)
 
 After:     
 !https://github.com/Poweruser/MinetickMod/wiki/CachedTagNames.png!
